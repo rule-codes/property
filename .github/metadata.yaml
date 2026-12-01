@@ -1,0 +1,10 @@
+description: "Fluent accessor primitives for Swift."
+topics:
+  - primitives
+  - property
+  - accessors
+  - type-safety
+homepage: "https://rule.codes"
+readme:
+  family: E
+layer: atoms

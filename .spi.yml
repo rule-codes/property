@@ -1,0 +1,10 @@
+version: 1
+builder:
+  configs:
+  - documentation_targets:
+    - Property Borrow
+    - Property Carrier
+    - Property Consume
+    - Property Inout
+    - Property
+    - Property Typed
