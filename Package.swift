@@ -15,9 +15,20 @@ let package = Package(
         .library(name: "Property", targets: ["Property"]),
         .library(name: "Property Foundation Integration", targets: ["Property Foundation Integration"]),
         .library(name: "Property Test Support", targets: ["Property Test Support"]),
+        .library(
+            name: "Range",
+            targets: ["Range"]
+        ),
+        .library(
+            name: "Range Standard Library Integration",
+            targets: ["Range Standard Library Integration"]
+        ),
+        .library(
+            name: "Range Apple Foundation Integration",
+            targets: ["Range Apple Foundation Integration"]
+        ),
     ],
     dependencies: [
-
         .package(
             url: "https://github.com/rule-codes/ownership",
             branch: "main"
@@ -82,6 +93,29 @@ let package = Package(
                 .product(name: "Tagged", package: "tagged"),
             ],
             path: "Tests/Consolidated swift-property-ownership"
+        ),
+        .target(
+            name: "Range",
+            dependencies: [
+                .target(name: "Property")
+            ]
+        ),
+        .target(
+            name: "Range Standard Library Integration",
+            dependencies: [.target(name: "Range")]
+        ),
+        .target(
+            name: "Range Apple Foundation Integration",
+            dependencies: [
+                .target(name: "Range"),
+                .target(name: "Range Standard Library Integration"),
+            ]
+        ),
+        .testTarget(
+            name: "Range Tests",
+            dependencies: [
+                .target(name: "Range")
+            ]
         ),
     ],
     swiftLanguageModes: [.v6]
