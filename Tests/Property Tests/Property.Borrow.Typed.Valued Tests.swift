@@ -2,15 +2,15 @@ import Property
 import Property_Test_Support
 import Testing
 
-enum `Property.Borrow.Valued Tests` {}
+enum `Property.Borrow.Typed.Valued Tests` {}
 
-extension `Property.Borrow.Valued Tests` {
+extension `Property.Borrow.Typed.Valued Tests` {
     @Suite
     struct `Valued borrowed properties bind their value parameter` {
     }
 }
 
-extension `Property.Borrow.Valued Tests`.`Valued borrowed properties bind their value parameter` {
+extension `Property.Borrow.Typed.Valued Tests`.`Valued borrowed properties bind their value parameter` {
     @Suite struct `Valued borrowed accessors preserve their value generic and immutable base` {}
 
     @Suite struct `Valued property borrowing leaves its base unchanged` {}
@@ -18,7 +18,7 @@ extension `Property.Borrow.Valued Tests`.`Valued borrowed properties bind their 
     @Suite struct `No valued borrowed property integration cases are defined` {}
 }
 
-extension `Property.Borrow.Valued Tests`.`Valued borrowed properties bind their value parameter`.`Valued borrowed accessors preserve their value generic and immutable base` {
+extension `Property.Borrow.Typed.Valued Tests`.`Valued borrowed properties bind their value parameter`.`Valued borrowed accessors preserve their value generic and immutable base` {
 
     @Test
     func `valued borrow accessor binds value generic in extension where-clause`() {
@@ -35,7 +35,7 @@ extension `Property.Borrow.Valued Tests`.`Valued borrowed properties bind their 
         let accessor = Property::Property<
             Slice<Int>.Inline<5>.Inspect,
             Slice<Int>.Inline<5>
-        >.Borrow.Valued<Int, 5>(inline)
+        >.Borrow.Typed<Int>.Valued<5>(inline)
 
         let count = accessor.base.value.count
 
@@ -43,7 +43,7 @@ extension `Property.Borrow.Valued Tests`.`Valued borrowed properties bind their 
     }
 }
 
-extension `Property.Borrow.Valued Tests`.`Valued borrowed properties bind their value parameter`.`Valued property borrowing leaves its base unchanged` {
+extension `Property.Borrow.Typed.Valued Tests`.`Valued borrowed properties bind their value parameter`.`Valued property borrowing leaves its base unchanged` {
 
     @Test
     func `valued borrow accessor does not mutate`() {
