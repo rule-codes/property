@@ -4,13 +4,13 @@ import Tagged
 import Testing
 
 @Suite
-struct `Property.Inout.Typed.Valued.Valued Tests` {
+struct `Property.Inout.Bivalued Tests` {
     @Suite struct Unit {}
     @Suite struct `Edge Case` {}
     @Suite struct Integration {}
 }
 
-extension `Property.Inout.Typed.Valued.Valued Tests`.Unit {
+extension `Property.Inout.Bivalued Tests`.Unit {
 
     @Test
     func `double valued accessor binds both value generics`() {
@@ -31,7 +31,7 @@ extension `Property.Inout.Typed.Valued.Valued Tests`.Unit {
     }
 }
 
-extension `Property.Inout.Typed.Valued.Valued Tests`.`Edge Case` {
+extension `Property.Inout.Bivalued Tests`.`Edge Case` {
 
     @Test
     func `minimum value-generics n=1 m=1 are well-formed`() {

@@ -1,4 +1,4 @@
-internal import Range
+internal import Property_Range
 import Testing
 
 extension `Range Tests`.`Edge Case` {

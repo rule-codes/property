@@ -1,4 +1,4 @@
-internal import Range
+internal import Property_Range
 import Testing
 
 enum Fault: Swift::Error, Equatable {

@@ -2,15 +2,15 @@ import Property
 import Property_Test_Support
 import Testing
 
-enum `Property.Inout.Typed.Valued.Valued Tests` {}
+enum `Property.Inout.Bivalued Tests` {}
 
-extension `Property.Inout.Typed.Valued.Valued Tests` {
+extension `Property.Inout.Bivalued Tests` {
     @Suite
     struct `Inout properties bind two value parameters while preserving mutation` {
     }
 }
 
-extension `Property.Inout.Typed.Valued.Valued Tests`.`Inout properties bind two value parameters while preserving mutation` {
+extension `Property.Inout.Bivalued Tests`.`Inout properties bind two value parameters while preserving mutation` {
     @Suite struct `Double valued property access binds both generics and writes through` {}
 
     @Suite struct `Minimal value parameters construct a double valued property accessor` {}
@@ -18,7 +18,7 @@ extension `Property.Inout.Typed.Valued.Valued Tests`.`Inout properties bind two 
     @Suite struct `No double valued inout property integration cases are defined` {}
 }
 
-extension `Property.Inout.Typed.Valued.Valued Tests`.`Inout properties bind two value parameters while preserving mutation`.`Double valued property access binds both generics and writes through` {
+extension `Property.Inout.Bivalued Tests`.`Inout properties bind two value parameters while preserving mutation`.`Double valued property access binds both generics and writes through` {
 
     @Test
     func `double valued accessor binds both value generics`() {
@@ -39,7 +39,7 @@ extension `Property.Inout.Typed.Valued.Valued Tests`.`Inout properties bind two 
     }
 }
 
-extension `Property.Inout.Typed.Valued.Valued Tests`.`Inout properties bind two value parameters while preserving mutation`.`Minimal value parameters construct a double valued property accessor` {
+extension `Property.Inout.Bivalued Tests`.`Inout properties bind two value parameters while preserving mutation`.`Minimal value parameters construct a double valued property accessor` {
 
     @Test
     func `minimum value-generics n=1 m=1 are well-formed`() {

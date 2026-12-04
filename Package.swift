@@ -13,20 +13,8 @@ let package = Package(
     ],
     products: [
         .library(name: "Property", targets: ["Property"]),
-        .library(name: "Property Foundation Integration", targets: ["Property Foundation Integration"]),
         .library(name: "Property Test Support", targets: ["Property Test Support"]),
-        .library(
-            name: "Range",
-            targets: ["Range"]
-        ),
-        .library(
-            name: "Range Standard Library Integration",
-            targets: ["Range Standard Library Integration"]
-        ),
-        .library(
-            name: "Range Apple Foundation Integration",
-            targets: ["Range Apple Foundation Integration"]
-        ),
+        .library(name: "Property Range", targets: ["Property Range"]),
     ],
     dependencies: [
         .package(
@@ -51,14 +39,6 @@ let package = Package(
                 .product(name: "Tagged", package: "tagged"),
             ],
             path: "Sources/Property"
-        ),
-
-        .target(
-            name: "Property Foundation Integration",
-            dependencies: [
-                .target(name: "Property")
-            ],
-            path: "Sources/Property Foundation Integration"
         ),
         .target(
             name: "Property Test Support",
@@ -95,26 +75,15 @@ let package = Package(
             path: "Tests/Consolidated swift-property-ownership"
         ),
         .target(
-            name: "Range",
+            name: "Property Range",
             dependencies: [
                 .target(name: "Property")
             ]
         ),
-        .target(
-            name: "Range Standard Library Integration",
-            dependencies: [.target(name: "Range")]
-        ),
-        .target(
-            name: "Range Apple Foundation Integration",
-            dependencies: [
-                .target(name: "Range"),
-                .target(name: "Range Standard Library Integration"),
-            ]
-        ),
         .testTarget(
-            name: "Range Tests",
+            name: "Property Range Tests",
             dependencies: [
-                .target(name: "Range")
+                .target(name: "Property Range")
             ]
         ),
     ],

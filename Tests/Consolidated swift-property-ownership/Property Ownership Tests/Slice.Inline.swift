@@ -16,24 +16,24 @@ extension Slice.Inline where Element: ~Copyable {
 }
 
 extension Slice.Inline where Element: ~Copyable {
-    public var access: Property<Access, Slice<Element>.Inline<n>>.Inout.Typed<Element>.Valued<n> {
+    public var access: Property<Access, Slice<Element>.Inline<n>>.Inout.Valued<Element, n> {
         mutating _read {
-            yield Property<Access, Slice<Element>.Inline<n>>.Inout.Typed<Element>.Valued<n>(&self)
+            yield Property<Access, Slice<Element>.Inline<n>>.Inout.Valued<Element, n>(&self)
         }
         mutating _modify {
-            var accessor = Property<Access, Slice<Element>.Inline<n>>.Inout.Typed<Element>.Valued<n>(&self)
+            var accessor = Property<Access, Slice<Element>.Inline<n>>.Inout.Valued<Element, n>(&self)
             yield &accessor
         }
     }
 
-    public var inspect: Property<Inspect, Slice<Element>.Inline<n>>.Borrow.Typed<Element>.Valued<n> {
+    public var inspect: Property<Inspect, Slice<Element>.Inline<n>>.Borrow.Valued<Element, n> {
         mutating _read {
-            yield Property<Inspect, Slice<Element>.Inline<n>>.Borrow.Typed<Element>.Valued<n>(self)
+            yield Property<Inspect, Slice<Element>.Inline<n>>.Borrow.Valued<Element, n>(self)
         }
     }
 }
 
-extension Property.Inout.Typed.Valued
+extension Property.Inout.Valued
 where Tag == Slice<Int>.Inline<n>.Access, Base == Slice<Int>.Inline<n>, Element == Int {
     public var size: Int {
         self.base.value.count
@@ -46,7 +46,7 @@ where Tag == Slice<Int>.Inline<n>.Access, Base == Slice<Int>.Inline<n>, Element 
     }
 }
 
-extension Property.Borrow.Typed.Valued
+extension Property.Borrow.Valued
 where Tag == Slice<Int>.Inline<n>.Inspect, Base == Slice<Int>.Inline<n>, Element == Int {
     public var size: Int {
         self.base.value.count

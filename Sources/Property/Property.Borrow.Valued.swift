@@ -1,10 +1,10 @@
 public import Ownership
 public import Tagged
 
-extension Property::Property.Borrow.Typed where Base: ~Copyable, Element: ~Copyable {
+extension Property::Property.Borrow where Base: ~Copyable {
 
     @safe
-    public struct Valued<let n: Int>: ~Copyable, ~Escapable {
+    public struct Valued<Element: ~Copyable, let n: Int>: ~Copyable, ~Escapable {
         @usableFromInline
         internal var _storage: Tagged<Tag, Ownership.Borrow<Base>>
 
@@ -16,7 +16,7 @@ extension Property::Property.Borrow.Typed where Base: ~Copyable, Element: ~Copya
     }
 }
 
-extension Property::Property.Borrow.Typed.Valued where Base: ~Copyable, Element: ~Copyable {
+extension Property::Property.Borrow.Valued where Base: ~Copyable, Element: ~Copyable {
 
     @inlinable
     public var base: Ownership.Borrow<Base> {

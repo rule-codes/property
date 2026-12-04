@@ -4,13 +4,13 @@ import Tagged
 import Testing
 
 @Suite
-struct `Property.Inout.Typed.Valued Tests` {
+struct `Property.Inout.Valued Tests` {
     @Suite struct Unit {}
     @Suite struct `Edge Case` {}
     @Suite struct Integration {}
 }
 
-extension `Property.Inout.Typed.Valued Tests`.Unit {
+extension `Property.Inout.Valued Tests`.Unit {
 
     @Test
     func `valued accessor binds value generic in extension where-clause`() {
@@ -30,7 +30,7 @@ extension `Property.Inout.Typed.Valued Tests`.Unit {
     }
 }
 
-extension `Property.Inout.Typed.Valued Tests`.`Edge Case` {
+extension `Property.Inout.Valued Tests`.`Edge Case` {
 
     @Test
     func `count is not constrained by the value generic n (phantom semantics)`() {

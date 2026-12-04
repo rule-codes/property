@@ -7,13 +7,13 @@ import enum Ownership.Ownership
 import struct Property.Property
 
 @Suite
-struct `Property.Borrow.Typed.Valued Tests` {
+struct `Property.Borrow.Valued Tests` {
     @Suite struct Unit {}
     @Suite struct `Edge Case` {}
     @Suite struct Integration {}
 }
 
-extension `Property.Borrow.Typed.Valued Tests`.Unit {
+extension `Property.Borrow.Valued Tests`.Unit {
 
     @Test
     func `valued borrow accessor binds value generic in extension where-clause`() {
@@ -30,7 +30,7 @@ extension `Property.Borrow.Typed.Valued Tests`.Unit {
         let accessor = Property<
             Slice<Int>.Inline<5>.Inspect,
             Slice<Int>.Inline<5>
-        >.Borrow.Typed<Int>.Valued<5>(inline)
+        >.Borrow.Valued<Int, 5>(inline)
 
         let count = accessor.base.value.count
 
@@ -38,7 +38,7 @@ extension `Property.Borrow.Typed.Valued Tests`.Unit {
     }
 }
 
-extension `Property.Borrow.Typed.Valued Tests`.`Edge Case` {
+extension `Property.Borrow.Valued Tests`.`Edge Case` {
 
     @Test
     func `valued borrow accessor does not mutate`() {
