@@ -3,9 +3,6 @@ import Property
 import Tagged
 import Testing
 
-import enum Ownership.Ownership
-import struct Property.Property
-
 @Suite
 struct `Property.Inout Tests` {
     @Suite struct Unit {}

@@ -2,8 +2,6 @@ import Property
 import Testing
 
 import enum Carrier.Carrier
-import struct Property.Property
-
 private enum Name {}
 
 @Suite
