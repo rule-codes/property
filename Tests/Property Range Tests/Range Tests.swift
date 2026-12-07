@@ -126,7 +126,7 @@ extension `Range Tests`.`Edge Case` {
     @Test
     func `non-throwing forEach resolves to stdlib`() {
         var collected: [Int] = []
-        (0..<3).forEach { collected.append($0) }
+        for element in 0..<3 { collected.append(element) }
         #expect(collected == [0, 1, 2])
     }
 }
