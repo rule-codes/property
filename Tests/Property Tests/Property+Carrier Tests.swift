@@ -13,5 +13,13 @@ extension `Property+Carrier Tests` {
             let property = Property::Property<Fixture, Int>(42)
             #expect(property.underlying == 42)
         }
+
+        @Test
+        func `Property's Carrier underlying is its base and its domain is its tag`() {
+            let property = Property::Property<Fixture, Int>(42)
+            #expect(property.underlying == property.base)
+            #expect(Property::Property<Fixture, Int>.Domain.self == Fixture.self)
+            #expect(Property::Property<Fixture, Int>.Underlying.self == Int.self)
+        }
     }
 }
