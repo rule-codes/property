@@ -1,6 +1,6 @@
 extension Property::Property where Base: Copyable {
 
-    public struct Consume<Element>: ~Copyable {
+    @frozen public struct Consume<Element>: ~Copyable {
         @usableFromInline
         internal let _state: State
 

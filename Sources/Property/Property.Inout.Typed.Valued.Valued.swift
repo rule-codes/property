@@ -4,7 +4,7 @@ public import Tagged
 extension Property::Property.Inout.Typed.Valued where Base: ~Copyable, Element: ~Copyable {
 
     @safe
-    public struct Valued<let m: Int>: ~Copyable, ~Escapable {
+    @frozen public struct Valued<let m: Int>: ~Copyable, ~Escapable {
         @usableFromInline
         internal var _storage: Tagged<Tag, Ownership.Inout<Base>>
 

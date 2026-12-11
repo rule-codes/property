@@ -1,4 +1,4 @@
-public struct Property<Tag: ~Copyable & ~Escapable, Base: ~Copyable>: ~Copyable {
+@frozen public struct Property<Tag: ~Copyable & ~Escapable, Base: ~Copyable>: ~Copyable {
 
     @usableFromInline
     internal var _base: Base

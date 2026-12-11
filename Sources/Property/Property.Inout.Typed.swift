@@ -4,7 +4,7 @@ public import Tagged
 extension Property::Property.Inout where Base: ~Copyable {
 
     @safe
-    public struct Typed<Element: ~Copyable>: ~Copyable, ~Escapable {
+    @frozen public struct Typed<Element: ~Copyable>: ~Copyable, ~Escapable {
         @usableFromInline
         internal var _storage: Tagged<Tag, Ownership.Inout<Base>>
 

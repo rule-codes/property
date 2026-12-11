@@ -4,7 +4,7 @@ public import Tagged
 extension Property::Property where Base: ~Copyable {
 
     @safe
-    public struct Borrow: ~Copyable, ~Escapable {
+    @frozen public struct Borrow: ~Copyable, ~Escapable {
         @usableFromInline
         internal var _storage: Tagged<Tag, Ownership.Borrow<Base>>
 

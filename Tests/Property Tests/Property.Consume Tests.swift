@@ -4,7 +4,7 @@ import Testing
 
 private typealias _ConsumeIsSendable = Require.Sendable<Property::Property<Phantom, Int>.Consume<Int>>
 
-final class NonSendableElement {
+final class `Non-Sendable Element` {
     var value: Int
 
     init(_ value: Int) {
@@ -176,7 +176,7 @@ extension `Property.Consume Tests`.`Consuming properties transfer ownership and 
 
     @Test
     func `borrow path via accessor works for a non-Sendable Base`() {
-        let container = Container(NonSendableElement(1), NonSendableElement(2))
+        let container = Container(`Non-Sendable Element`(1), `Non-Sendable Element`(2))
 
         var collected: [Int] = []
         container.forEach { collected.append($0.value) }
@@ -188,7 +188,7 @@ extension `Property.Consume Tests`.`Consuming properties transfer ownership and 
 
     @Test
     func `consume path via accessor works for a non-Sendable Base`() {
-        var container = Container(NonSendableElement(3), NonSendableElement(4))
+        var container = Container(`Non-Sendable Element`(3), `Non-Sendable Element`(4))
 
         var collected: [Int] = []
         container.forEach.consuming { collected.append($0.value) }

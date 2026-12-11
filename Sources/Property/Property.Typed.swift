@@ -1,6 +1,6 @@
 extension Property::Property where Base: ~Copyable {
 
-    public struct Typed<Element>: ~Copyable {
+    @frozen public struct Typed<Element>: ~Copyable {
 
         @usableFromInline
         internal var _base: Base

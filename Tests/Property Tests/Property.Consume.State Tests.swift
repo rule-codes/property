@@ -99,7 +99,7 @@ extension `Property.Consume.State Tests`.`Shared property state keeps consumptio
     func `State is Sendable exactly where Base is Sendable, not before and not after`() {
         #expect(Require.isSendable(Property::Property<Phantom, Int>.Consume<Int>.State.self) == true)
         #expect(
-            Require.isSendable(Property::Property<Phantom, NonSendableElement>.Consume<Int>.State.self)
+            Require.isSendable(Property::Property<Phantom, `Non-Sendable Element`>.Consume<Int>.State.self)
                 == false
         )
     }

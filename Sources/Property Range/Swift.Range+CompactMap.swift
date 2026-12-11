@@ -2,7 +2,7 @@ public import Property
 
 extension Swift.Range where Bound: Strideable, Bound.Stride: SignedInteger {
 
-    public enum CompactMap {}
+    @frozen public enum CompactMap {}
 
     @inlinable
     public var compactMap: Property<CompactMap, Self> {

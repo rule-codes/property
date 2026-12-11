@@ -2,7 +2,7 @@ public import Property
 
 extension Swift.Range where Bound: Strideable, Bound.Stride: SignedInteger {
 
-    public enum Filter {}
+    @frozen public enum Filter {}
 
     @inlinable
     public var filter: Property<Filter, Self> {
