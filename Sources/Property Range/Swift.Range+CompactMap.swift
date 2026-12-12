@@ -22,6 +22,7 @@ extension Property {
         Base == Swift::Range<Bound>
     {
         var result: [T] = []
+        result.reserveCapacity(base.count)
         var i = base.lowerBound
         while i < base.upperBound {
             if let mapped = try transform(i) {

@@ -22,6 +22,7 @@ extension Property {
         Base == Swift::Range<Bound>
     {
         var result: [Bound] = []
+        result.reserveCapacity(base.count)
         var i = base.lowerBound
         while i < base.upperBound {
             if try isIncluded(i) {
