@@ -1,31 +1,31 @@
-public struct Slice<Element: ~Copyable>: ~Copyable {
-    public var count: Int
+package struct Slice<Element: ~Copyable>: ~Copyable {
+    package var count: Int
 
-    public init(count: Int) {
+    package init(count: Int) {
         self.count = count
     }
 }
 
 extension Slice where Element: ~Copyable {
-    public enum Peek {}
-    public enum Borrow {}
-    public enum Access {}
+    package enum Peek {}
+    package enum Borrow {}
+    package enum Access {}
 }
 
 extension Slice where Element: ~Copyable {
-    public var peek: Property::Property<Peek, Slice<Element>>.Borrow.Typed<Element> {
+    package var peek: Property::Property<Peek, Slice<Element>>.Borrow.Typed<Element> {
         _read {
             yield Property::Property<Peek, Slice<Element>>.Borrow.Typed(self)
         }
     }
 
-    public var borrow: Property::Property<Borrow, Slice<Element>>.Borrow.Typed<Element> {
+    package var borrow: Property::Property<Borrow, Slice<Element>>.Borrow.Typed<Element> {
         _read {
             yield Property::Property<Borrow, Slice<Element>>.Borrow.Typed(self)
         }
     }
 
-    public var access: Property::Property<Access, Slice<Element>>.Inout.Typed<Element> {
+    package var access: Property::Property<Access, Slice<Element>>.Inout.Typed<Element> {
         mutating _read {
             yield Property::Property<Access, Slice<Element>>.Inout.Typed<Element>(&self)
         }
@@ -37,37 +37,37 @@ extension Slice where Element: ~Copyable {
 }
 
 extension Property::Property.Borrow.Typed where Tag == Slice<Int>.Peek, Base == Slice<Int> {
-    public var size: Int {
+    package var size: Int {
         self.base.value.count
     }
 }
 
 extension Property::Property.Borrow.Typed where Tag == Slice<Int>.Borrow, Base == Slice<Int> {
-    public var size: Int {
+    package var size: Int {
         self.base.value.count
     }
 }
 
 extension Property::Property.Inout.Typed where Tag == Slice<Int>.Access, Base == Slice<Int>, Element == Int {
-    public var size: Int {
+    package var size: Int {
         self.base.value.count
     }
 
-    public mutating func resize(to newCount: Int) {
+    package mutating func resize(to newCount: Int) {
         self.base.value.count = newCount
     }
 }
 
 extension Property::Property.Inout.Typed where Tag == Slice<Int>.Access, Base == Slice<Int>, Element == Int {
 
-    public mutating func removeOne() {
+    package mutating func remove() {
         self.base.value.count -= 1
     }
 }
 
 extension Property::Property.Borrow.Typed where Tag == Slice<Int>.Peek, Base == Slice<Int> {
 
-    public var isEmpty: Bool {
+    package var isEmpty: Bool {
         self.base.value.count == 0
     }
 }
@@ -75,10 +75,10 @@ extension Property::Property.Borrow.Typed where Tag == Slice<Int>.Peek, Base == 
 extension Slice where Element == Int {
 
     @inlinable
-    public mutating func drainAll() -> Int {
+    package mutating func drain() -> Int {
         var trips = 0
         while !self.peek.isEmpty {
-            self.access.removeOne()
+            self.access.remove()
             trips += 1
             if trips > 100 { break }
         }

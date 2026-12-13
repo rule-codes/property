@@ -13,7 +13,9 @@
         internal init(_ value: consuming Value) {
             self._value = value
         }
+    }
 
+    extension _UnsynchronizedBox where Value: ~Copyable {
         @inlinable
         internal func withLock<Result: ~Copyable, E: Swift::Error>(
             _ body: (inout Value) throws(E) -> Result
@@ -26,21 +28,6 @@
 extension Property::Property.Consume where Base: Copyable {
 
     public final class State {
-
-        @usableFromInline
-        internal struct Storage: @unchecked Sendable {
-            @usableFromInline
-            internal var base: Base?
-
-            @usableFromInline
-            internal var consumed: Bool
-
-            @usableFromInline
-            internal init(base: consuming Base) {
-                self.base = base
-                self.consumed = false
-            }
-        }
 
         #if !hasFeature(Embedded)
             @usableFromInline
@@ -60,6 +47,10 @@ extension Property::Property.Consume where Base: Copyable {
         }
     }
 }
+
+#if !hasFeature(Embedded)
+    extension Property::Property.Consume.State: Swift::Sendable where Base: Swift::Sendable {}
+#endif
 
 extension Property::Property.Consume.State {
 

@@ -55,25 +55,6 @@ let package = Package(
             ],
             path: "Tests/Property Tests"
         ),
-        .testTarget(
-            name: "Consolidated Property Carrier Tests",
-            dependencies: [
-
-                .target(name: "Property"),
-                .product(name: "Carrier", package: "carrier"),
-            ],
-            path: "Tests/Consolidated swift-property-carrier"
-        ),
-        .testTarget(
-            name: "Consolidated Property Ownership Tests",
-            dependencies: [
-
-                .target(name: "Property"),
-                .product(name: "Ownership", package: "ownership"),
-                .product(name: "Tagged", package: "tagged"),
-            ],
-            path: "Tests/Consolidated swift-property-ownership"
-        ),
         .target(
             name: "Property Range",
             dependencies: [

@@ -21,5 +21,18 @@ extension `Property+Carrier Tests` {
             #expect(Property::Property<Fixture, Int>.Domain.self == Fixture.self)
             #expect(Property::Property<Fixture, Int>.Underlying.self == Int.self)
         }
+
+        @Test
+        func `Carrier's initialiser makes a property from its underlying value`() {
+            func make<Value: Carrier.`Protocol`>(
+                _: Value.Type,
+                underlying: consuming Value.Underlying
+            ) -> Value {
+                Value(underlying)
+            }
+
+            let property = make(Property::Property<Fixture, Int>.self, underlying: 42)
+            #expect(property.base == 42)
+        }
     }
 }

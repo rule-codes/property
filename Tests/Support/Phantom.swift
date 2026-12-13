@@ -1,1 +1,1 @@
-public enum Phantom {}
+package enum Phantom {}

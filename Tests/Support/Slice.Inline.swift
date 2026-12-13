@@ -1,18 +1,18 @@
 extension Slice where Element: ~Copyable {
-    public struct Inline<let n: Int>: ~Copyable {
-        public var count: Int
+    package struct Inline<let n: Int>: ~Copyable {
+        package var count: Int
 
-        public init(count: Int) { self.count = count }
+        package init(count: Int) { self.count = count }
     }
 }
 
 extension Slice.Inline where Element: ~Copyable {
-    public enum Access {}
-    public enum Inspect {}
+    package enum Access {}
+    package enum Inspect {}
 }
 
 extension Slice.Inline where Element: ~Copyable {
-    public var access: Property::Property<Access, Slice<Element>.Inline<n>>.Inout.Typed<Element>.Valued<n> {
+    package var access: Property::Property<Access, Slice<Element>.Inline<n>>.Inout.Typed<Element>.Valued<n> {
         mutating _read {
             yield Property::Property<Access, Slice<Element>.Inline<n>>.Inout.Typed<Element>.Valued<n>(&self)
         }
@@ -22,7 +22,7 @@ extension Slice.Inline where Element: ~Copyable {
         }
     }
 
-    public var inspect: Property::Property<Inspect, Slice<Element>.Inline<n>>.Borrow.Typed<Element>.Valued<n> {
+    package var inspect: Property::Property<Inspect, Slice<Element>.Inline<n>>.Borrow.Typed<Element>.Valued<n> {
         mutating _read {
             yield Property::Property<Inspect, Slice<Element>.Inline<n>>.Borrow.Typed<Element>.Valued<n>(self)
         }
@@ -31,22 +31,22 @@ extension Slice.Inline where Element: ~Copyable {
 
 extension Property::Property.Inout.Typed.Valued
 where Tag == Slice<Int>.Inline<n>.Access, Base == Slice<Int>.Inline<n>, Element == Int {
-    public var size: Int {
+    package var size: Int {
         self.base.value.count
     }
 
-    public var capacity: Int { n }
+    package var capacity: Int { n }
 
-    public mutating func resize(to newCount: Int) {
+    package mutating func resize(to newCount: Int) {
         self.base.value.count = newCount
     }
 }
 
 extension Property::Property.Borrow.Typed.Valued
 where Tag == Slice<Int>.Inline<n>.Inspect, Base == Slice<Int>.Inline<n>, Element == Int {
-    public var size: Int {
+    package var size: Int {
         self.base.value.count
     }
 
-    public var capacity: Int { n }
+    package var capacity: Int { n }
 }

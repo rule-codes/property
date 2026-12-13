@@ -63,7 +63,7 @@ extension `Property.Inout.Typed Tests`.`Typed inout properties write mutations t
     @Test
     func `condition-driven drain through inout view terminates`() {
         var slice = Slice<Int>(count: 3)
-        #expect(slice.drainAll() == 3)
+        #expect(slice.drain() == 3)
         #expect(slice.count == 0)
     }
 }
