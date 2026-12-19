@@ -30,8 +30,7 @@ extension Property::Property.Consume where Base: Copyable {
     public final class State {
 
         #if !hasFeature(Embedded)
-            // swift-linter:disable:next lock without reason
-            // REASON: borrow, consume and restore are synchronous and may run on any thread; consume must read
+            // SAFETY: borrow, consume and restore are synchronous and may run on any thread; consume must read
             // and clear the base as one step so that only one caller takes it.
             @usableFromInline
             internal let _storage: Mutex<Storage>
