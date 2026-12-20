@@ -13,16 +13,33 @@
             Self.record("Property.bounds(_:)", expected: 0) { Benchmark.consume(Self.span.map.bounds { $0 * 2 }) }
         }
 
-        // CEILING: One array for each overload that returns one: map, filter and compactMap.
         @Test
-        func `Property.callAsFunction(_:)`() {
-            Self.record("Property.callAsFunction(_:)", expected: 3) {
-                Benchmark.consume(Self.span.map { $0 * 2 })
+        func `Property.callAsFunction(_: (Bound) throws(E) -> Bool)`() {
+            Self.record("Property.callAsFunction(_: (Bound) throws(E) -> Bool)", expected: 1) {
                 Benchmark.consume(Self.span.filter { $0 > 2 })
-                Benchmark.consume(Self.span.compactMap { $0 > 2 ? $0 : nil })
                 Benchmark.consume(Self.span.contains { $0 == 5 })
                 Benchmark.consume(Self.span.first { $0 > 5 })
                 Benchmark.consume(Self.span.allSatisfy { $0 >= 0 })
+            }
+        }
+
+        @Test
+        func `Property.callAsFunction(_: (Bound) throws(E) -> T)`() {
+            Self.record("Property.callAsFunction(_: (Bound) throws(E) -> T)", expected: 1) {
+                Benchmark.consume(Self.span.map { $0 * 2 })
+            }
+        }
+
+        @Test
+        func `Property.callAsFunction(_: (Bound) throws(E) -> T?)`() {
+            Self.record("Property.callAsFunction(_: (Bound) throws(E) -> T?)", expected: 1) {
+                Benchmark.consume(Self.span.compactMap { $0 > 2 ? $0 : nil })
+            }
+        }
+
+        @Test
+        func `Property.callAsFunction(_: (Bound) throws(E) -> Void)`() {
+            Self.record("Property.callAsFunction(_: (Bound) throws(E) -> Void)", expected: 0) {
                 Self.span.forEach { Benchmark.consume($0) }
             }
         }
