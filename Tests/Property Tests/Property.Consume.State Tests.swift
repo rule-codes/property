@@ -60,7 +60,7 @@ private func `F-003 torn-state mega-trial`(groups: Int, readerCount: Int, spin: 
 
 extension `Property.Consume.State Tests`.`Shared property state keeps consumption and stored values consistent`.`Concurrent consumption never exposes a torn shared state` {
 
-    @Test
+    @Test(.timeLimit(.minutes(1)))
     func
         `concurrent consume never exposes a torn consumed-and-base state to a sibling sharing State`()
     {

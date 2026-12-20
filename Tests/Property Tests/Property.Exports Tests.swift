@@ -8,7 +8,7 @@ extension `Property.Exports Tests` {
     struct `A Property import exposes its direct core dependencies` {
         private enum Domain {}
 
-        @Test
+        @Test(.timeLimit(.minutes(1)))
         func `one import exposes the core dependencies`() {
             let tagged = Tagged<Domain, Int>(_unchecked: 42)
             let property = Property<Domain, Int>(tagged.underlying)
