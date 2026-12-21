@@ -28,6 +28,7 @@ private func `F-003 torn-state mega-trial`(groups: Int, readerCount: Int, spin: 
 
     for _ in 0..<groups {
         let state = Property::Property<Phantom, Int>.Consume<Int>.State(1)
+        // SAFETY: a Mutex, not an actor: operating system threads take turns on a noncopyable consumer; no atomic holds it.
         let consumerLock = Mutex(Property::Property<Phantom, Int>.Consume<Int>(state: state))
         let readyCount = Atomic<Int>(0)
 
