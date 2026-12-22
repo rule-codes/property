@@ -4,6 +4,15 @@ Use this package to give a type namespaced operations such as range.map.bounds {
 
 Class: atom.
 
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
+
+## Install
+
+- `.package(url: "https://github.com/rule-codes/property", branch: "main")`
+- `.product(name: "Property", package: "property")`
+- `.product(name: "Property Test Support", package: "property")`
+- `.product(name: "Property Range", package: "property")`
+
 ## Products
 
 - `Property` (library)
@@ -46,28 +55,3 @@ Class: atom.
 - `Range.ForEach` (enum)
 - `Range.Map` (enum)
 - `Range.Reduce` (enum)
-
-### Property_Test_Support
-
-- `Box` (struct)
-- `Box.Borrow` (enum)
-- `Box.Inspect` (enum)
-- `Container` (struct)
-- `Container.ForEach` (enum)
-- `Container.Merge` (enum)
-- `Container.Merge.Keep` (enum)
-- `Container.Pop` (enum)
-- `Container.Push` (enum)
-- `Phantom` (enum)
-- `Require` (enum)
-- `Require.Copyable` (enum)
-- `Require.Sendable` (enum)
-- `Slice` (struct)
-- `Slice.Access` (enum)
-- `Slice.Borrow` (enum)
-- `Slice.Inline` (struct)
-- `Slice.Inline.Access` (enum)
-- `Slice.Inline.Inner` (struct)
-- `Slice.Inline.Inner.Access` (enum)
-- `Slice.Inline.Inspect` (enum)
-- `Slice.Peek` (enum)
