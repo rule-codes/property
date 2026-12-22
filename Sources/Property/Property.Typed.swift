@@ -24,3 +24,6 @@ extension Property::Property.Typed where Base: ~Copyable {
 extension Property::Property.Typed: Swift::Copyable where Base: Swift::Copyable {}
 
 extension Property::Property.Typed: Swift::Sendable where Base: Swift::Sendable {}
+
+extension Property::Property.Typed: Swift.Equatable where Tag: Swift.Equatable, Base: Swift.Equatable, Element: Swift.Equatable {}
+extension Property::Property.Typed: Swift.Hashable where Tag: Swift.Hashable, Base: Swift.Hashable, Element: Swift.Hashable {}
