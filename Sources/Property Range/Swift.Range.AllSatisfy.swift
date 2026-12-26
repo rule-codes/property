@@ -2,7 +2,7 @@ public import Property
 
 extension Swift.Range where Bound: Strideable, Bound.Stride: SignedInteger {
 
-    @frozen public enum AllSatisfy {}
+    public enum AllSatisfy {}
 
     @inlinable
     public var allSatisfy: Property<AllSatisfy, Self> {

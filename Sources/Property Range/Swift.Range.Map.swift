@@ -2,7 +2,7 @@ public import Property
 
 extension Swift.Range {
 
-    @frozen public enum Map {}
+    public enum Map {}
 }
 
 extension Swift.Range {

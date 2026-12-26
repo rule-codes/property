@@ -2,7 +2,7 @@ public import Property
 
 extension Swift.Range where Bound: Strideable, Bound.Stride: SignedInteger {
 
-    @frozen public enum ForEach {}
+    public enum ForEach {}
 
     @inlinable
     public var forEach: Property<ForEach, Self> {
